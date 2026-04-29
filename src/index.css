@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand: #111827;
+  --color-accent: #4f46e5;
+  --color-accent-light: #eef2ff;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f9fafb;
+  --color-surface-tertiary: #f3f4f6;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-brand: #f9fafb;
+  --color-accent: #6366f1;
+  --color-accent-light: #1e1b4b;
+  --color-surface: #0f0f10;
+  --color-surface-secondary: #18181b;
+  --color-surface-tertiary: #27272a;
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+}
+
+html {
+  @apply antialiased;
+}
+
+body {
+  @apply min-h-screen bg-[var(--color-surface-secondary)] text-sm leading-relaxed text-[var(--color-text-primary)];
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-tertiary) 25%,
+      var(--color-border) 50%,
+      var(--color-surface-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-muted) transparent;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
