@@ -36,6 +36,19 @@ export function CartPage() {
     onError: (e) => show(getApiErrorMessage(e), 'error'),
   });
 
+  const lines = cartQuery.data?.items ?? [];
+  const productImageQueries = useQueries({
+    queries: lines.map((line) => ({
+      queryKey: ['product', line.product_id],
+      queryFn: () => getProduct(line.product_id),
+      staleTime: 60_000,
+      enabled: cartQuery.isSuccess,
+    })),
+  });
+  const imageByProductId = new Map<number, string | undefined>(
+    lines.map((line, index) => [line.product_id, productImageQueries[index]?.data?.images?.[0]]),
+  );
+
   if (cartQuery.isPending) {
     return (
       <div className="flex justify-center py-24">
@@ -51,17 +64,11 @@ export function CartPage() {
   }
 
   const cart = cartQuery.data;
-  const lines = cart.items;
-  const productImageQueries = useQueries({
-    queries: lines.map((line) => ({
-      queryKey: ['product', line.product_id],
-      queryFn: () => getProduct(line.product_id),
-      staleTime: 60_000,
-    })),
-  });
-  const imageByProductId = new Map<number, string | undefined>(
-    lines.map((line, index) => [line.product_id, productImageQueries[index]?.data?.images?.[0]]),
-  );
+  if (!cart) {
+    return (
+      <EmptyState title="Could not load the cart" description="Unexpected empty response." />
+    );
+  }
 
   if (lines.length === 0) {
     return (
