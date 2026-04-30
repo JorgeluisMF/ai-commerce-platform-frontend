@@ -96,6 +96,7 @@ export function AdminProductsPage() {
           price: form.price.trim(),
           stock: Number(form.stock),
           description: form.description.trim() || null,
+          images: parseImageUrls(form.imageUrls),
         });
         if (imageFiles.length > 0) {
           await Promise.all(imageFiles.map((file) => adminUploadProductImage(activeProductId, file)));
@@ -207,7 +208,7 @@ export function AdminProductsPage() {
           />
           <div className="md:col-span-2 flex flex-col gap-1.5">
             <label htmlFor="product-images" className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">
-              Image URLs {isEditing ? '(current)' : '(one per line)'}
+              Image URLs (one per line)
             </label>
             <textarea
               id="product-images"
@@ -218,10 +219,11 @@ export function AdminProductsPage() {
               }`}
               placeholder={'https://...\nhttps://...'}
               value={form.imageUrls}
-              readOnly={isEditing}
               onChange={(e) => setForm((prev) => ({ ...prev, imageUrls: e.target.value }))}
             />
-            {isEditing ? <p className="text-xs text-[var(--color-text-muted)]">The listed URLs are the current product images.</p> : null}
+            <p className="text-xs text-[var(--color-text-muted)]">
+              Editing this list replaces existing URL-based images in the same order.
+            </p>
           </div>
           <div className="md:col-span-2 flex flex-col gap-1.5">
             <label htmlFor="product-files" className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">
