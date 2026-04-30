@@ -101,12 +101,12 @@ export function LoginPage() {
                 </Link>
               </div>
               <Button type="submit" size="lg" className="w-full" loading={loading}>
-                Ingresar
+                Sign in
               </Button>
             </form>
             <div className="mt-5 flex items-center gap-3">
               <span className="h-px flex-1 bg-[var(--color-border)]" />
-              <span className="text-xs uppercase tracking-wide text-[var(--color-text-muted)]">o</span>
+              <span className="text-xs uppercase tracking-wide text-[var(--color-text-muted)]">or</span>
               <span className="h-px flex-1 bg-[var(--color-border)]" />
             </div>
             <p className="mt-5 text-center text-sm text-[var(--color-text-secondary)]">
