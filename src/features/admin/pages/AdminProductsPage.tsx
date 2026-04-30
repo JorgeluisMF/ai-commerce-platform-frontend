@@ -100,7 +100,7 @@ export function AdminProductsPage() {
         if (imageFiles.length > 0) {
           await Promise.all(imageFiles.map((file) => adminUploadProductImage(activeProductId, file)));
         }
-        show('Product actualizado.');
+        show('Product updated.');
       } else {
         const createdProduct = await adminCreateProduct({
           name: form.name.trim(),
@@ -114,7 +114,7 @@ export function AdminProductsPage() {
         if (imageFiles.length > 0) {
           await Promise.all(imageFiles.map((file) => adminUploadProductImage(createdProduct.id, file)));
         }
-        show('Product creado correctamente.');
+        show('Product created successfully.');
       }
       resetForm();
       await loadProducts();
@@ -170,7 +170,7 @@ export function AdminProductsPage() {
           <Input
             ref={nameInputRef}
             label="Name"
-            placeholder="Ej: Zapatillas Urban Pro"
+            placeholder="e.g. Urban Pro Sneakers"
             required
             value={form.name}
             onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
@@ -183,7 +183,7 @@ export function AdminProductsPage() {
             onChange={(e) => setForm((prev) => ({ ...prev, sku: e.target.value }))}
           />
           <Input
-            label="Precio"
+            label="Price"
             placeholder="199.99"
             required
             value={form.price}
@@ -207,7 +207,7 @@ export function AdminProductsPage() {
           />
           <div className="md:col-span-2 flex flex-col gap-1.5">
             <label htmlFor="product-images" className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">
-              URLs de imagenes {isEditing ? 'actuales' : '(una por linea)'}
+              Image URLs {isEditing ? '(current)' : '(one per line)'}
             </label>
             <textarea
               id="product-images"
@@ -235,7 +235,7 @@ export function AdminProductsPage() {
             </label>
             <input id="product-files" type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => setImageFiles(Array.from(e.target.files ?? []))} />
             {imageFiles.length > 0 ? (
-              <p className="text-xs text-[var(--color-text-muted)]">{imageFiles.length} archivo(s) seleccionado(s).</p>
+              <p className="text-xs text-[var(--color-text-muted)]">{imageFiles.length} file(s) selected.</p>
             ) : null}
             <p className="text-xs text-[var(--color-text-muted)]">If you do not add images now, you can do it later.</p>
           </div>
@@ -245,7 +245,7 @@ export function AdminProductsPage() {
             </Button>
             {isEditing ? (
               <Button type="button" variant="ghost" onClick={resetForm}>
-                Cancel edicion
+                Cancel editing
               </Button>
             ) : null}
           </div>
@@ -289,7 +289,7 @@ export function AdminProductsPage() {
                 <tr className="border-b border-[var(--color-border)] text-left text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">
                   <th className="py-3 pr-3">Product</th>
                   <th className="py-3 pr-3">SKU</th>
-                  <th className="py-3 pr-3">Precio</th>
+                  <th className="py-3 pr-3">Price</th>
                   <th className="py-3 pr-3">Stock</th>
                   <th className="py-3 pr-3">Images</th>
                   <th className="py-3 pr-3">Status</th>
@@ -337,7 +337,7 @@ export function AdminProductsPage() {
                         className="opacity-80 transition-opacity group-hover:opacity-100"
                         onClick={() => startEdit(product)}
                       >
-                        Editar
+                        Edit
                       </Button>
                     </td>
                   </tr>
