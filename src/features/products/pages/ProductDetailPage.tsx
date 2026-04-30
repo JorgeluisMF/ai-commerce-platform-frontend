@@ -58,7 +58,7 @@ export function ProductDetailPage() {
         qc.invalidateQueries({ queryKey: ['reviews', pid] }),
         qc.invalidateQueries({ queryKey: ['product', pid] }),
       ]);
-      show('Review guardada');
+      show('Review saved');
     },
     onError: (e) => show(getApiErrorMessage(e, 'Could not save the review'), 'error'),
   });
@@ -69,7 +69,7 @@ export function ProductDetailPage() {
         qc.invalidateQueries({ queryKey: ['reviews', pid] }),
         qc.invalidateQueries({ queryKey: ['product', pid] }),
       ]);
-      show('Review eliminada');
+      show('Review removed');
     },
     onError: (e) => show(getApiErrorMessage(e, 'Could not delete the review'), 'error'),
   });
@@ -174,7 +174,7 @@ export function ProductDetailPage() {
               />
               <div className="flex gap-2">
                 <Button type="button" disabled={reviewMutation.isPending} onClick={() => reviewMutation.mutate()}>
-                  {editingReviewId ? 'Update review' : 'Publicar review'}
+                  {editingReviewId ? 'Update review' : 'Publish review'}
                 </Button>
                 {editingReviewId ? (
                   <Button
@@ -213,7 +213,7 @@ export function ProductDetailPage() {
                         setDraftComment(item.comment);
                       }}
                     >
-                      Editar
+                      Edit
                     </Button>
                     <Button type="button" variant="ghost" onClick={() => deleteMutation.mutate(item.id)}>
                       Remove

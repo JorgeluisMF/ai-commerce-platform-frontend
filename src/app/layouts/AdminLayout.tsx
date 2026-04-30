@@ -68,7 +68,7 @@ export function AdminLayout() {
             type="button"
             onClick={() => setSidebarCollapsed((prev) => !prev)}
             className="hidden rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 lg:inline-flex"
-            aria-label={sidebarCollapsed ? 'Expandir sidebar admin' : 'Colapsar sidebar admin'}
+            aria-label={sidebarCollapsed ? 'Expand admin sidebar' : 'Collapse admin sidebar'}
           >
             <ChevronDoubleIcon collapsed={sidebarCollapsed} />
           </button>
@@ -90,7 +90,7 @@ export function AdminLayout() {
             {!sidebarCollapsed ? (
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  {user?.full_name ?? 'Administrador'}
+                  {user?.full_name ?? 'Administrator'}
                 </p>
                 <p className="truncate text-xs text-zinc-500">{user?.email}</p>
               </div>
@@ -116,11 +116,11 @@ export function AdminLayout() {
         <div className="space-y-2 border-t border-zinc-200 p-3 dark:border-zinc-800">
           <Link to="/products" className="block" onClick={() => setMobileMenuOpen(false)}>
             <Button type="button" variant="secondary" className="w-full justify-center">
-              {sidebarCollapsed ? 'Cliente' : 'Ir al panel customer'}
+              {sidebarCollapsed ? 'Customer' : 'Go to customer panel'}
             </Button>
           </Link>
           <Button type="button" variant="ghost" className="w-full justify-center" onClick={() => void onLogout()}>
-            {sidebarCollapsed ? 'Salir' : 'Sign out'}
+            {sidebarCollapsed ? 'Log out' : 'Sign out'}
           </Button>
         </div>
       </aside>
@@ -136,7 +136,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 lg:hidden"
-                aria-label="Abrir sidebar admin"
+                aria-label="Open admin sidebar"
               >
                 <MenuIcon />
               </button>
@@ -146,7 +146,7 @@ export function AdminLayout() {
               type="button"
               onClick={() => toggleTheme()}
               className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-              aria-label="Cambiar tema"
+              aria-label="Toggle theme"
             >
               <ThemeIcon />
             </button>
